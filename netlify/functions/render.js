@@ -37,7 +37,7 @@ Edit the uploaded bedroom wardrobe photo to apply real Advance Decorative Lamina
    - Output ONLY the edited photorealistic room photograph.`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-nano-banana-2.1",
+      model: "gemini-2.5-flash-image",
       contents: [
         {
           role: "user",
