@@ -17,10 +17,10 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--ink); padding-bottom: 40px;
+      background: var(--bg); color: var(--ink); padding-bottom: 44px;
     }
     header {
-      background: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--border);
+      background: var(--card); padding: 12px 16px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20;
     }
     .brand { font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
@@ -28,14 +28,18 @@
       background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700;
       padding: 4px 8px; border-radius: 999px;
     }
-    .container { max-width: 540px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .container { max-width: 560px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
     .card {
       background: var(--card); border-radius: 16px; padding: 14px;
       border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
+    .section-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+      color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between;
+    }
     .upload-btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 14px; border-radius: 12px; border: 2px dashed #d6d3d1;
+      width: 100%; padding: 13px; border-radius: 12px; border: 2px dashed #d6d3d1;
       background: #fafaf9; color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer;
     }
     .viewer {
@@ -46,9 +50,7 @@
     .viewer img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
     }
-    #afterWrap {
-      position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%);
-    }
+    #afterWrap { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
     .divider {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff;
       box-shadow: 0 0 8px rgba(0,0,0,0.5); pointer-events: none;
@@ -58,28 +60,59 @@
       background: #1c1917; color: #fff; font-size: 11px; font-weight: 700;
       padding: 6px 10px; border-radius: 999px; border: 2px solid #fff; white-space: nowrap;
     }
-    .zone-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .zone-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .zone-tab {
-      padding: 10px 6px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
       background: #fafaf9; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer;
     }
     .zone-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .zone-tab span { display: block; font-size: 10px; font-weight: 500; opacity: 0.8; margin-top: 2px; }
+    .zone-tab span {
+      display: block; font-size: 10px; font-weight: 500; opacity: 0.85; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .search-input {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 13px; margin-bottom: 8px; background: #fafaf9; outline: none;
+    }
+    .cat-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fafaf9; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .cat-pill.active { background: #fef3c7; border-color: var(--accent); color: #92400e; }
     .swatches {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 240px; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; max-height: 250px; overflow-y: auto;
     }
     .swatch {
-      display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px;
+      display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 10px;
       border: 1.5px solid var(--border); cursor: pointer; background: #fff;
     }
     .swatch.selected { border-color: var(--accent); background: #fffbeb; }
-    .chip { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.1); }
+    .chip { width: 32px; height: 32px; border-radius: 7px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
     .swatch-info { min-width: 0; }
-    .swatch-code { font-size: 12px; font-weight: 800; }
-    .swatch-name { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .swatch-code { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .swatch-name { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Handle Selector */
+    .handle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .handle-card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 8px 6px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #fff; cursor: pointer; gap: 5px;
+    }
+    .handle-card.selected { border-color: var(--accent); background: #fffbeb; }
+    .handle-bar {
+      width: 34px; height: 8px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.15);
+    }
+    .handle-label { font-size: 11px; font-weight: 700; line-height: 1.2; }
+
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 0; border-top: 1px solid var(--border); margin-top: 10px; font-size: 13px; font-weight: 600;
+      padding-top: 10px; border-top: 1px solid var(--border); margin-top: 10px; font-size: 13px; font-weight: 600;
     }
     .cta {
       width: 100%; padding: 15px; border-radius: 12px; border: none;
@@ -103,6 +136,7 @@
 </header>
 
 <div class="container">
+  <!-- 1. Photo Upload & Before/After Viewer -->
   <div class="card">
     <label class="upload-btn">
       <span>📷 Take / Upload Wardrobe Photo</span>
@@ -119,11 +153,27 @@
     </div>
   </div>
 
+  <!-- 2. Laminate Zone Picker -->
   <div class="card">
+    <div class="section-title">
+      <span>1. Choose Advance Omega Laminates</span>
+      <span id="shadeCount">64 Shades</span>
+    </div>
+
     <div class="zone-tabs">
-      <div class="zone-tab active" data-zone="main">Main Doors<span id="lbl-main">9134 Walnut</span></div>
-      <div class="zone-tab" data-zone="loft">Loft Doors<span id="lbl-loft">115 White</span></div>
-      <div class="zone-tab" data-zone="accent">Accent/Trim<span id="lbl-accent">9134 Walnut</span></div>
+      <div class="zone-tab active" data-zone="main">Main Doors<span id="lbl-main">9134 Nordic Walnut</span></div>
+      <div class="zone-tab" data-zone="loft">Loft Doors<span id="lbl-loft">115 Frosty White</span></div>
+      <div class="zone-tab" data-zone="accent">Accent/Trim<span id="lbl-accent">9134 Nordic Walnut</span></div>
+    </div>
+
+    <input type="text" class="search-input" id="searchInput" placeholder="Search Omega code or color (e.g. 115, Walnut, Grey, Marble)..." />
+
+    <div class="cat-pills" id="catPills">
+      <div class="cat-pill active" data-cat="All">All Series</div>
+      <div class="cat-pill" data-cat="Woodgrains">Woodgrains</div>
+      <div class="cat-pill" data-cat="Solids">Solids</div>
+      <div class="cat-pill" data-cat="Marbles">Marbles & Stones</div>
+      <div class="cat-pill" data-cat="Metallics">Metallics & Sparkle</div>
     </div>
 
     <div class="swatches" id="swatchGrid"></div>
@@ -134,6 +184,16 @@
     </div>
   </div>
 
+  <!-- 3. Hardware Handle Finish Picker -->
+  <div class="card">
+    <div class="section-title">
+      <span>2. Choose Handle Color & Style</span>
+      <span id="lbl-handle">Matte Black</span>
+    </div>
+    <div class="handle-grid" id="handleGrid"></div>
+  </div>
+
+  <!-- 4. Generate Action -->
   <div>
     <button class="cta" id="renderBtn" disabled>✨ Generate Photorealistic Wardrobe</button>
     <div class="status" id="statusText">Upload a wardrobe photo to begin</div>
@@ -142,28 +202,113 @@
 </div>
 
 <script>
+  // Comprehensive Advance Decorative Laminates — Omega 0.8mm Series Catalog
   const OMEGA_CATALOG = [
-    { code: "9134", name: "Nordic Walnut", finish: "Suede (SF)", color: "#6b442a", desc: "warm medium European walnut woodgrain" },
-    { code: "115", name: "Frosty White", finish: "Suede (SF)", color: "#f4f4f2", desc: "clean matte architectural off-white" },
-    { code: "9084", name: "Silky Oak", finish: "Natural Wood (VL)", color: "#b68e65", desc: "light honey natural oak woodgrain" },
-    { code: "9045", name: "Naina Teak", finish: "Suede (SF)", color: "#8c4a27", desc: "rich classic Indian Burma teak grain" },
-    { code: "131", name: "Slate Grey", finish: "Super Matte (SM)", color: "#57534e", desc: "modern charcoal slate solid matte" },
-    { code: "158", name: "Sage Olive", finish: "Super Matte (SM)", color: "#78866b", desc: "muted pastel sage green matte" },
-    { code: "109", name: "Warm Ivory", finish: "High Gloss (HG)", color: "#f3ead8", desc: "reflective cream ivory gloss finish" },
-    { code: "9139", name: "Bianco Marble", finish: "High Gloss (HG)", color: "#e7e5e4", desc: "white Italian Carrara marble with subtle grey veins" },
-    { code: "9138", name: "Marine Black", finish: "Suede (SF)", color: "#262626", desc: "deep charcoal stone matte texture" },
-    { code: "9142", name: "Brushed Copper", finish: "Metallic", color: "#9a5b3c", desc: "warm metallic brushed bronze-copper accent" }
+    // WOODGRAINS (9000 Series & Specialty Wood Finishes)
+    { code: "9134", name: "Nordic Walnut", cat: "Woodgrains", finish: "Suede (SF)", color: "#6b442a", desc: "warm medium European walnut woodgrain" },
+    { code: "9135", name: "Dark Nordic Walnut", cat: "Woodgrains", finish: "Suede (SF)", color: "#4a2e1b", desc: "deep rich chocolate Nordic walnut woodgrain" },
+    { code: "9084", name: "Light Silky Oak", cat: "Woodgrains", finish: "Natural Wood (VL)", color: "#c29b70", desc: "light honey natural silky oak woodgrain" },
+    { code: "9105", name: "Grey Silky Oak", cat: "Woodgrains", finish: "Natural Wood (VL)", color: "#8c867e", desc: "modern ash-grey silky oak woodgrain" },
+    { code: "9045", name: "Naina Teak", cat: "Woodgrains", finish: "Suede (SF)", color: "#8c4a27", desc: "classic warm Indian Burma teak grain" },
+    { code: "9013", name: "Light Jaguar Teak", cat: "Woodgrains", finish: "Linear (LL)", color: "#a86b3e", desc: "golden brown linear Jaguar teak grain" },
+    { code: "9015", name: "Dark Jaguar Teak", cat: "Woodgrains", finish: "Suede (SF)", color: "#5e341c", desc: "dark roasted Jaguar teak woodgrain" },
+    { code: "9012", name: "Dark Persian Walnut", cat: "Woodgrains", finish: "Matte (MS)", color: "#4e3222", desc: "dark Persian walnut grain" },
+    { code: "9161", name: "Dark Pacific Walnut", cat: "Woodgrains", finish: "Suede (SF)", color: "#432a1d", desc: "deep espresso Pacific walnut grain" },
+    { code: "9162", name: "Light Saturno Walnut", cat: "Woodgrains", finish: "Crown Oak (CK)", color: "#9c724d", desc: "medium warm Saturno crown walnut grain" },
+    { code: "9218", name: "Brighton Oak", cat: "Woodgrains", finish: "Crown Oak (CK)", color: "#b58d63", desc: "warm natural European Brighton oak crown grain" },
+    { code: "9216", name: "Light Crosscut Walnut", cat: "Woodgrains", finish: "Diagonal Oak (DI)", color: "#8f6846", desc: "textured crosscut light walnut woodgrain" },
+    { code: "9132", name: "Desert Ironwood", cat: "Woodgrains", finish: "Matte (MS)", color: "#6d523d", desc: "earthy weathered desert ironwood grain" },
+    { code: "9082", name: "Dark Urban Oak", cat: "Woodgrains", finish: "Suede (SF)", color: "#594333", desc: "contemporary dark smoked urban oak" },
+    { code: "9055", name: "Pear Walnut", cat: "Woodgrains", finish: "Suede (SF)", color: "#7c4b30", desc: "reddish-brown classic pear walnut grain" },
+    { code: "9076", name: "Oxford Cherry", cat: "Woodgrains", finish: "Suede (SF)", color: "#7a3524", desc: "warm reddish Oxford cherry woodgrain" },
+    { code: "9027", name: "Rose Wood", cat: "Woodgrains", finish: "Suede (SF)", color: "#54241b", desc: "traditional Indian rosewood dark grain" },
+    { code: "9002", name: "Dark Thai Wood", cat: "Woodgrains", finish: "Linear (LL)", color: "#482b1d", desc: "linear dark Thai teak woodgrain" },
+    { code: "9006", name: "Brown Lynx Wood", cat: "Woodgrains", finish: "Suede (SF)", color: "#785338", desc: "medium brown Lynx woodgrain" },
+    { code: "9007", name: "Light Lynx Wood", cat: "Woodgrains", finish: "Suede (SF)", color: "#a98463", desc: "light beige-brown Lynx woodgrain" },
+    { code: "9036", name: "Dark Maple Wood", cat: "Woodgrains", finish: "Linear (LL)", color: "#8a5a36", desc: "warm linear maple woodgrain" },
+    { code: "9120", name: "Troyal Pine", cat: "Woodgrains", finish: "High Gloss (MG)", color: "#b88d5e", desc: "light golden Troyal pine woodgrain" },
+    { code: "1124", name: "Steam Beech", cat: "Woodgrains", finish: "Suede (SF)", color: "#c69265", desc: "classic warm pinkish-tan steamed beech wood" },
+    { code: "1446", name: "Smoked Walnut", cat: "Woodgrains", finish: "Suede (SF)", color: "#4d382c", desc: "cool grey-brown smoked walnut woodgrain" },
+    { code: "9024", name: "Grey Persian Chatai", cat: "Woodgrains", finish: "Textured (MG)", color: "#8e8b84", desc: "woven grey bamboo chatai texture" },
+    { code: "9025", name: "Brown Persian Chatai", cat: "Woodgrains", finish: "Textured (MG)", color: "#7c5c43", desc: "woven brown rattan chatai texture" },
+
+    // SOLIDS (100 Series — Suede SF, High Gloss MG, Super Matte TM/MT)
+    { code: "160", name: "Super White", cat: "Solids", finish: "Suede (SF)", color: "#ffffff", desc: "crisp pure bright architectural white" },
+    { code: "115", name: "Frosty White", cat: "Solids", finish: "Suede (SF)", color: "#f4f4f0", desc: "soft warm architectural frosty white" },
+    { code: "115-HG", name: "Frosty White Gloss", cat: "Solids", finish: "High Gloss (MG)", color: "#f7f7f4", desc: "mirror-like high gloss frosty white" },
+    { code: "175", name: "Smoke White", cat: "Solids", finish: "Suede (SF)", color: "#e6e4df", desc: "subtle cool off-white smoke shade" },
+    { code: "112", name: "Tusky Ivory", cat: "Solids", finish: "Suede (SF)", color: "#f2e7d3", desc: "classic warm cream tusky ivory" },
+    { code: "117", name: "Beige", cat: "Solids", finish: "Suede (SF)", color: "#dec9ad", desc: "warm sand beige solid finish" },
+    { code: "114", name: "Light Grey", cat: "Solids", finish: "Suede (SF)", color: "#c5c7c4", desc: "clean neutral light dove grey" },
+    { code: "172", name: "Cloud Grey", cat: "Solids", finish: "High Gloss (MG)", color: "#b4b8bc", desc: "soft cool sky-cloud grey" },
+    { code: "166", name: "Tidal Grey", cat: "Solids", finish: "High Gloss (MG)", color: "#93989c", desc: "balanced mid-tone tidal grey" },
+    { code: "131", name: "Slate Grey", cat: "Solids", finish: "Suede (SF)", color: "#5c6063", desc: "modern architectural slate grey" },
+    { code: "118", name: "Dark Grey", cat: "Solids", finish: "Super Matte (TM)", color: "#434649", desc: "deep charcoal dark grey matte" },
+    { code: "110", name: "Royal Black", cat: "Solids", finish: "Suede (SF)", color: "#1c1c1e", desc: "deep jet royal black matte" },
+    { code: "111", name: "Coffee", cat: "Solids", finish: "Textured (TR)", color: "#4b3226", desc: "rich roasted dark coffee brown" },
+    { code: "165", name: "Cafe", cat: "Solids", finish: "High Gloss (MG)", color: "#6f4e37", desc: "warm cappuccino cafe brown" },
+    { code: "101", name: "Golden Yellow", cat: "Solids", finish: "Suede (SF)", color: "#eab308", desc: "vibrant warm golden yellow" },
+    { code: "121", name: "Turmeric Yellow", cat: "Solids", finish: "High Gloss (MG)", color: "#d97706", desc: "deep Indian haldi turmeric yellow" },
+    { code: "108", name: "Orange", cat: "Solids", finish: "Suede (SF)", color: "#ea580c", desc: "bright tangerine orange accent" },
+    { code: "124", name: "Fanta", cat: "Solids", finish: "High Gloss (MG)", color: "#f97316", desc: "vivid glossy citrus orange" },
+    { code: "109", name: "Red", cat: "Solids", finish: "Suede (SF)", color: "#dc2626", desc: "bold crimson red solid" },
+    { code: "123", name: "Poppy", cat: "Solids", finish: "Suede (SF)", color: "#b91c1c", desc: "deep scarlet poppy red" },
+    { code: "106", name: "Pink", cat: "Solids", finish: "Suede (SF)", color: "#f472b6", desc: "soft pastel rose pink" },
+    { code: "107", name: "Black Currant", cat: "Solids", finish: "Suede (SF)", color: "#581c87", desc: "deep royal plum black currant" },
+    { code: "105", name: "Parrot Green", cat: "Solids", finish: "Suede (SF)", color: "#65a30d", desc: "fresh lively parrot green" },
+    { code: "119", name: "Fluorescent Green", cat: "Solids", finish: "Suede (SF)", color: "#22c55e", desc: "bright modern lime-emerald green" },
+    { code: "102", name: "Advance Blue", cat: "Solids", finish: "Suede (SF)", color: "#1d4ed8", desc: "classic royal Advance cobalt blue" },
+    { code: "128", name: "Blue Of Bengal", cat: "Solids", finish: "High Gloss (MG)", color: "#0369a1", desc: "deep ocean teal-blue" },
+    { code: "130", name: "Blue Collar", cat: "Solids", finish: "High Gloss (MG)", color: "#1e3a8a", desc: "sophisticated dark navy blue" },
+
+    // MARBLES & STONES
+    { code: "9139", name: "Bianco White Marble", cat: "Marbles", finish: "High Gloss (MG)", color: "#f1f0ec", desc: "white Italian Carrara marble with subtle grey veins" },
+    { code: "9211", name: "White Moon Marble", cat: "Marbles", finish: "Orbital Stone (OS)", color: "#e5e3de", desc: "soft cloudy white moonstone marble texture" },
+    { code: "9149", name: "Pearl Marble", cat: "Marbles", finish: "High Gloss (MG)", color: "#e8e2d9", desc: "warm creamy pearl marble with delicate veining" },
+    { code: "9140", name: "Elegant Marble", cat: "Marbles", finish: "High Gloss (MG)", color: "#d6cfc7", desc: "warm beige-grey luxury stone marble" },
+    { code: "9137", name: "Silver Caspio Marble", cat: "Marbles", finish: "High Gloss (MG)", color: "#b8bcc0", desc: "cool silver-grey Caspio marble veins" },
+    { code: "9136", name: "Grey Caspio Marble", cat: "Marbles", finish: "Super Matte (TM)", color: "#787c80", desc: "charcoal grey Caspio stone marble" },
+    { code: "9152", name: "Stagger Marble", cat: "Marbles", finish: "High Gloss (MG)", color: "#9c958e", desc: "dramatic veined stagger stone marble" },
+    { code: "9138", name: "Marina Black Marble", cat: "Marbles", finish: "Carved Stone (CV)", color: "#242526", desc: "deep black marble with subtle white mineral veins" },
+    { code: "9103", name: "Trenta Stone", cat: "Marbles", finish: "High Gloss (MG)", color: "#8c857b", desc: "natural architectural Trenta limestone texture" },
+    { code: "9104", name: "Carnico Marble Brown", cat: "Marbles", finish: "High Gloss (MG)", color: "#5c4338", desc: "rich dark brown Carnico marble" },
+    { code: "9203", name: "Volcano Rustic Stone", cat: "Marbles", finish: "Glitch Stone (GE)", color: "#4a4643", desc: "textured dark volcanic slate stone" },
+
+    // METALLICS & SPARKLES
+    { code: "9141", name: "White Metallic", cat: "Metallics", finish: "Brushed Metallic (SM)", color: "#eceef0", desc: "shimmering pearl white brushed metallic finish" },
+    { code: "9145", name: "Dark Silver Metallic", cat: "Metallics", finish: "Brushed Metallic (SM)", color: "#8e9399", desc: "sleek anodized dark silver brushed metal" },
+    { code: "9142", name: "Copper Metallic", cat: "Metallics", finish: "Brushed Metallic (SM)", color: "#9c5b3e", desc: "warm brushed rose-copper metallic sheet" },
+    { code: "9143", name: "Brown Metallic", cat: "Metallics", finish: "Brushed Metallic (SM)", color: "#5c4335", desc: "deep bronze-brown brushed metallic finish" },
+    { code: "9144", name: "Red Wine Metallic", cat: "Metallics", finish: "Brushed Metallic (SM)", color: "#69232c", desc: "luxury burgundy wine metallic sheen" },
+    { code: "9111", name: "White Sparkle", cat: "Metallics", finish: "Sparkle Gloss (SPK)", color: "#f5f5f7", desc: "glossy white laminate with fine silver micro-glitter" },
+    { code: "9108", name: "Slate Grey Sparkle", cat: "Metallics", finish: "Sparkle Gloss (SPK)", color: "#595d62", desc: "glossy slate grey with metallic sparkle flecks" },
+    { code: "9107", name: "Black Currant Sparkle", cat: "Metallics", finish: "Sparkle Gloss (SPK)", color: "#3b1754", desc: "deep plum gloss with subtle shimmer flecks" }
+  ];
+
+  const HANDLE_OPTIONS = [
+    { id: "black", name: "Matte Black", swatch: "#1c1917", desc: "sleek modern matte black anodized aluminium bar/profile handles" },
+    { id: "gold", name: "Brushed Gold", swatch: "linear-gradient(90deg, #d4af37, #f3e5ab, #aa8222)", desc: "luxury brushed brass-gold sleek vertical wardrobe handles" },
+    { id: "rosegold", name: "Rose Gold", swatch: "linear-gradient(90deg, #b76e79, #eabfb9, #9e5661)", desc: "warm polished rose-gold metallic slim wardrobe handles" },
+    { id: "chrome", name: "Brushed Silver / SS", swatch: "linear-gradient(90deg, #9ca3af, #e5e7eb, #6b7280)", desc: "brushed stainless steel silver modern handles" },
+    { id: "bronze", name: "Antique Bronze", swatch: "#5c4332", desc: "dark warm champagne-bronze metallic handles" },
+    { id: "gola", name: "Handleless (Gola)", swatch: "repeating-linear-gradient(90deg, #d6d3d1 0 6px, #78716c 6px 8px)", desc: "modern handleless shutters with recessed concealed aluminium Gola finger-pull channels" }
   ];
 
   let activeZone = "main";
+  let activeCategory = "All";
+  let searchQuery = "";
+
   const selection = {
-    main: OMEGA_CATALOG[0],
-    loft: OMEGA_CATALOG[1],
-    accent: OMEGA_CATALOG[0]
+    main: OMEGA_CATALOG[0],   // 9134 Nordic Walnut
+    loft: OMEGA_CATALOG[27],  // 115 Frosty White
+    accent: OMEGA_CATALOG[0], // 9134 Nordic Walnut
+    handle: HANDLE_OPTIONS[0] // Matte Black
   };
+
   let compressedBase64 = null;
 
   const swatchGrid = document.getElementById("swatchGrid");
+  const handleGrid = document.getElementById("handleGrid");
   const renderBtn = document.getElementById("renderBtn");
   const statusText = document.getElementById("statusText");
   const viewer = document.getElementById("viewer");
@@ -176,7 +321,20 @@
 
   function renderSwatches() {
     swatchGrid.innerHTML = "";
-    OMEGA_CATALOG.forEach((item) => {
+    const filtered = OMEGA_CATALOG.filter((item) => {
+      const matchesCat = activeCategory === "All" || item.cat === activeCategory;
+      const q = searchQuery.toLowerCase().trim();
+      const matchesQuery =
+        !q ||
+        item.code.toLowerCase().includes(q) ||
+        item.name.toLowerCase().includes(q) ||
+        item.finish.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+
+    document.getElementById("shadeCount").textContent = `${filtered.length} Shades`;
+
+    filtered.forEach((item) => {
       const div = document.createElement("div");
       div.className = "swatch" + (selection[activeZone].code === item.code ? " selected" : "");
       div.innerHTML = `
@@ -188,10 +346,28 @@
       `;
       div.onclick = () => {
         selection[activeZone] = item;
-        document.getElementById("lbl-" + activeZone).textContent = `${item.code} ${item.name.split(" ")[1] || item.name}`;
+        document.getElementById("lbl-" + activeZone).textContent = `${item.code} ${item.name}`;
         renderSwatches();
       };
       swatchGrid.appendChild(div);
+    });
+  }
+
+  function renderHandles() {
+    handleGrid.innerHTML = "";
+    HANDLE_OPTIONS.forEach((h) => {
+      const card = document.createElement("div");
+      card.className = "handle-card" + (selection.handle.id === h.id ? " selected" : "");
+      card.innerHTML = `
+        <div class="handle-bar" style="background:${h.swatch}"></div>
+        <div class="handle-label">${h.name}</div>
+      `;
+      card.onclick = () => {
+        selection.handle = h;
+        document.getElementById("lbl-handle").textContent = h.name;
+        renderHandles();
+      };
+      handleGrid.appendChild(card);
     });
   }
 
@@ -204,7 +380,20 @@
     };
   });
 
-  // Compress mobile photo to max 1280px JPEG so upload & Gemini inference are fast
+  document.querySelectorAll(".cat-pill").forEach((pill) => {
+    pill.onclick = () => {
+      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeCategory = pill.dataset.cat;
+      renderSwatches();
+    };
+  });
+
+  document.getElementById("searchInput").oninput = (e) => {
+    searchQuery = e.target.value;
+    renderSwatches();
+  };
+
   function compressImage(file) {
     return new Promise((resolve) => {
       const img = new Image();
@@ -219,8 +408,7 @@
         canvas.width = width;
         canvas.height = height;
         canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-        resolve(dataUrl);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
       };
       img.src = URL.createObjectURL(file);
     });
@@ -237,10 +425,10 @@
     viewer.style.aspectRatio = "auto";
     viewer.style.height = "300px";
     viewer.classList.add("active");
-    setSlider(100); // Show full original initially
+    setSlider(100);
     renderBtn.disabled = false;
     downloadBtn.style.display = "none";
-    statusText.textContent = "Ready! Pick shades and tap Generate.";
+    statusText.textContent = "Ready! Pick laminates & handle color, then tap Generate.";
   };
 
   function setSlider(pct) {
@@ -250,7 +438,6 @@
     handle.style.left = clamped + "%";
   }
 
-  // Touch & mouse slider support
   let dragging = false;
   const updateSlide = (clientX) => {
     const rect = viewer.getBoundingClientRect();
@@ -264,7 +451,7 @@
     if (!compressedBase64) return;
     renderBtn.disabled = true;
     renderBtn.textContent = "⏳ AI Analyzing & Rendering (~15s)...";
-    statusText.textContent = "Detecting wardrobe structure, completing missing doors & applying laminates...";
+    statusText.textContent = "Completing missing doors, applying Omega laminates & installing handles...";
 
     try {
       const res = await fetch("/.netlify/functions/render", {
@@ -276,6 +463,7 @@
           mainLaminate: selection.main,
           loftLaminate: selection.loft,
           accentLaminate: selection.accent,
+          handleOption: selection.handle,
           completeMissing: document.getElementById("completeMissing").checked
         })
       });
@@ -285,13 +473,13 @@
 
       const resultUrl = `data:${data.mimeType};base64,${data.renderedBase64}`;
       afterImg.src = resultUrl;
-      setSlider(25); // Reveal 75% of the new AI render with draggable comparison
+      setSlider(25);
       statusText.textContent = "Done! Drag the slider to compare Before & After.";
       downloadBtn.style.display = "block";
       downloadBtn.onclick = () => {
         const a = document.createElement("a");
         a.href = resultUrl;
-        a.download = `Omega-${selection.main.code}-${selection.loft.code}.png`;
+        a.download = `Omega-${selection.main.code}-${selection.loft.code}-${selection.handle.id}.png`;
         a.click();
       };
     } catch (err) {
@@ -303,6 +491,7 @@
   };
 
   renderSwatches();
+  renderHandles();
 </script>
 </body>
 </html>
