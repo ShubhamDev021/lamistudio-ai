@@ -1,0 +1,8 @@
+{
+  "name": "lamistudio-ai",
+  "version": "1.0.0",
+  "description": "Advance Omega 0.8mm Wardrobe Laminate Visualizer",
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}
